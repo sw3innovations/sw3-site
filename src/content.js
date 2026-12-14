@@ -130,11 +130,17 @@ export var content = {
       subtitle: "Conte o que precisa resolver. Respondemos com as perguntas certas e, quando fizer sentido, com um esboço da solução.",
       whatsapp: "WhatsApp",
       email: "E-mail",
-      company: ["SW3 Innovations Brasil LTDA", "CNPJ 64.948.554/0001-06", "Campina Grande — PB, Brasil"],
+      company: ["SW3 Innovations Brasil LTDA", "CNPJ 64.948.554/0001-06", "Rua Abel Costa, 436, Universitário", "Campina Grande — PB, CEP 58429-050, Brasil"],
     },
     footer: {
       tagline: "Software com IA que funciona em produção.",
       rights: "© 2026 SW3 Innovations Brasil LTDA.",
+      // Páginas estáticas em public/ (scripts/gerar-politicas.py), fora do app React.
+      links: [
+        { l: "Produtos", h: "/produtos/" },
+        { l: "Políticas", h: "/politicas/" },
+        { l: "Privacidade", h: "/politicas/privacidade/" },
+      ],
     },
     floating: "WhatsApp",
   },
@@ -261,11 +267,16 @@ export var content = {
       subtitle: "Tell us what you need to solve. We reply with the right questions and, when it makes sense, a sketch of the solution.",
       whatsapp: "WhatsApp",
       email: "Email",
-      company: ["SW3 Innovations Brasil LTDA", "CNPJ 64.948.554/0001-06", "Campina Grande — PB, Brazil"],
+      company: ["SW3 Innovations Brasil LTDA", "CNPJ 64.948.554/0001-06", "Rua Abel Costa, 436, Universitário", "Campina Grande — PB, CEP 58429-050, Brazil"],
     },
     footer: {
       tagline: "AI software that holds up in production.",
       rights: "© 2026 SW3 Innovations Brasil LTDA.",
+      links: [
+        { l: "Products", h: "/produtos/" },
+        { l: "Policies (in Portuguese)", h: "/politicas/" },
+        { l: "Privacy", h: "/politicas/privacidade/" },
+      ],
     },
     floating: "WhatsApp",
   },
