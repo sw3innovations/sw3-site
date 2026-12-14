@@ -280,8 +280,9 @@ kyc = "".join([
             "inconsistentes ou falsos, quando o risco não for aceitável ou quando a instituição parceira recusar.")),
     secao("8. Guarda e proteção dos dados",
           p("Os dados e documentos ficam guardados por no mínimo 5 (cinco) anos após o fim da relação, com acesso restrito, e "
-            "são tratados conforme a <a href=\"/politicas/privacidade/\">Política de Privacidade</a> e a LGPD (base legal: "
-            "cumprimento de obrigação legal ou regulatória e prevenção à fraude).")),
+            "são tratados conforme a <a href=\"/politicas/privacidade/\">Política de Privacidade</a> e a LGPD (bases legais: "
+            "execução do contrato, exercício regular de direitos, legítimo interesse na prevenção à fraude e cumprimento de "
+            "obrigação legal ou regulatória, quando houver).")),
     secao("9. Contato",
           p(f"<a href=\"mailto:{EMAIL}\">{EMAIL}</a>.")),
 ])
