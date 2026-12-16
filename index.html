@@ -1,15 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SW3 Innovations — Software com IA que funciona em produção</title>
-    <meta name="description" content="A SW3 constrói e mantém agentes de IA no WhatsApp, integrações com CRM e plataformas sob medida para empresas com operação pesada." />
+    <title>SW3 Innovations — Produtos e sistemas com IA</title>
+    <meta name="description" content="A SW3 Innovations faz o Navvier, um CRM de vendas no WhatsApp com IA, e constrói sistemas sob medida para empresas, do esboço à operação." />
+
+    <!-- Tema antes da pintura, para não piscar: a escolha salva vale; sem ela, o do aparelho. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("sw3-tema"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-tema", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="SW3 Innovations — Software com IA que funciona em produção" />
-    <meta property="og:description" content="Agentes de IA no WhatsApp, integrações com CRM e plataformas sob medida." />
+    <meta property="og:title" content="SW3 Innovations — Produtos e sistemas com IA" />
+    <meta property="og:description" content="Navvier, o CRM de vendas no WhatsApp com IA, e sistemas sob medida para empresas." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.sw3.tec.br/" />
     <meta property="og:image" content="https://www.sw3.tec.br/og-image.png" />
@@ -17,8 +30,8 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SW3 Innovations — Software com IA que funciona em produção" />
-    <meta name="twitter:description" content="Agentes de IA no WhatsApp, integrações com CRM e plataformas sob medida." />
+    <meta name="twitter:title" content="SW3 Innovations — Produtos e sistemas com IA" />
+    <meta name="twitter:description" content="Navvier, o CRM de vendas no WhatsApp com IA, e sistemas sob medida para empresas." />
 
     <link rel="canonical" href="https://www.sw3.tec.br/" />
     <link rel="alternate" hreflang="pt-BR" href="https://www.sw3.tec.br/" />
