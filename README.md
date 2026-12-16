@@ -4,8 +4,8 @@ Site institucional da **SW3 Innovations Brasil LTDA** (www.sw3.tec.br), em portu
 
 ## Stack
 
-- **Vite** + **React 18**, estilos inline
-- Fonte: DM Sans (Google Fonts)
+- **Vite** + **React 18**; o visual inteiro fica em `src/estilo.css` (preto e branco, modo claro e escuro)
+- Fontes: Geist e Geist Mono (Google Fonts)
 - Site 100% estático: sem API, sem chat. Contato por WhatsApp e e-mail.
 
 ## Desenvolvimento
@@ -17,7 +17,7 @@ npm run dev
 
 ## Conteúdo
 
-Todo o texto (PT e EN), o número de WhatsApp e o e-mail ficam em `src/content.js`. As seções em `src/sections/` só leem de lá.
+Todo o texto (PT e EN), o número de WhatsApp e o e-mail ficam em `src/content.js`. As seções em `src/sections/` só leem de lá. Título e descrição da página se repetem em `index.html` e `scripts/postbuild.js`; o build falha se o inglês ficar sem tradução. As páginas de `public/politicas/` e `public/produtos/` são estáticas (`scripts/gerar-politicas.py`) e ficam fora do React.
 
 ## Build
 

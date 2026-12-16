@@ -1,45 +1,37 @@
-import { Logo } from "./Logo";
-import { EMAIL_CONTATO, WHATSAPP_EXIBICAO, whatsappUrl } from "../content";
+import Contact from "../sections/Contact";
+import { NomeSw3 } from "./Marca";
+import { EMPRESA, NAVVIER_URL } from "../content";
 
-export default function Footer({ t, whatsappText }) {
-  var linkStyle = { fontSize: 14, color: "#949494", textDecoration: "none" };
-
+// Contato e rodapé na mesma faixa invertida. Produtos e políticas são páginas estáticas: <a>, nunca <Link>.
+export default function Footer({ t }) {
   return (
-    <footer style={{ background: "#0c0c0c", borderTop: "1px solid #1f1f23", padding: "64px 40px 40px", fontFamily: "'DM Sans', sans-serif" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-
-        <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1fr auto auto auto", gap: 64, marginBottom: 56 }}>
+    <footer id="contato" className="contact inv">
+      <div className="wrap">
+        <Contact t={t.contact} whatsappText={t.whatsappText} />
+        <div className="foot g12">
           <div>
-            <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#f5f5f7", marginBottom: 14 }}>
-              <Logo size={26} />
-              <span style={{ fontWeight: 600, fontSize: 16, letterSpacing: "-0.02em" }}>SW3</span>
-            </a>
-            <p style={{ fontSize: 13, color: "#949494", lineHeight: 1.65, maxWidth: 240 }}>{t.footer.tagline}</p>
+            <a href="#topo" className="brand" aria-label={t.ui.inicio}><NomeSw3 /></a>
+            <p>{t.footer.tagline}</p>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {t.nav.map(function(n) {
-              return <a key={n.h} href={n.h} style={linkStyle}>{n.l}</a>;
-            })}
+          <div>
+            <h4 className="mono">{t.footer.site}</h4>
+            <ul>{t.nav.map(function(n) { return <li key={n.h}><a href={n.h}>{n.l}</a></li>; })}</ul>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" style={linkStyle}>{WHATSAPP_EXIBICAO}</a>
-            <a href={"mailto:" + EMAIL_CONTATO} style={linkStyle}>{EMAIL_CONTATO}</a>
+          <div>
+            <h4 className="mono">{t.footer.company}</h4>
+            <ul>{t.footer.links.map(function(n) { return <li key={n.h}><a href={n.h}>{n.l}</a></li>; })}</ul>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {t.footer.links.map(function(n) {
-              return <a key={n.h} href={n.h} style={linkStyle}>{n.l}</a>;
-            })}
+          <div>
+            <h4 className="mono">{t.footer.product}</h4>
+            <ul><li><a href={NAVVIER_URL} target="_blank" rel="noopener noreferrer">navvier.com</a></li></ul>
           </div>
         </div>
-
-        <div style={{ borderTop: "1px solid #1f1f23", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <p style={{ fontSize: 12, color: "#949494" }}>{t.footer.rights}</p>
-          <p style={{ fontSize: 12, color: "#949494" }}>CNPJ 64.948.554/0001-06 · Rua Abel Costa, 436, Campina Grande/PB</p>
+        <div className="legal">
+          <span><b>{EMPRESA.razao}</b> · CNPJ {EMPRESA.cnpj}<br />{EMPRESA.rua}, {EMPRESA.cidade}, {t.footer.country}</span>
+          <span>© 2026 {EMPRESA.razao}.</span>
         </div>
       </div>
+      <div className="giant" aria-hidden="true">SW3</div>
     </footer>
   );
 }

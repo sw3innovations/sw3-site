@@ -1,56 +1,42 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Logo } from "./Logo";
+import { NomeSw3 } from "./Marca";
 import { whatsappUrl } from "../content";
+
+// O tema inicial é escolhido em index.html, antes da pintura; aqui só a troca pelo botão.
+function trocarTema() {
+  var root = document.documentElement;
+  var tema = root.getAttribute("data-tema") === "dark" ? "light" : "dark";
+  root.setAttribute("data-tema", tema);
+  try { localStorage.setItem("sw3-tema", tema); } catch (e) { /* navegador sem armazenamento: vale só nesta página */ }
+}
 
 export default function Navbar({ t }) {
   var _m = useState(false);
-  var showMenu = _m[0];
-  var setShowMenu = _m[1];
-
-  var langLinkStyle = { color: "#949494", textDecoration: "none", fontSize: 14, fontWeight: 500, border: "1px solid #2a2a2e", borderRadius: 6, padding: "4px 10px" };
-  var whatsappBtnStyle = { background: "#f5f5f7", color: "#0c0c0c", padding: "8px 20px", borderRadius: 8, fontSize: 15, fontWeight: 500, textDecoration: "none" };
+  var aberto = _m[0];
+  var setAberto = _m[1];
 
   return (
-    <>
-      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, padding: "0 40px", background: "rgba(8,8,8,0.6)", backdropFilter: "blur(13px)", WebkitBackdropFilter: "blur(13px)", borderBottom: "1px solid #1f1f23", fontFamily: "'DM Sans', sans-serif" }}>
-        <div style={{ margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
-          <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#fff" }}>
-            <Logo size={38} />
-            <div>
-              <div style={{ fontWeight: 500, fontSize: 15, letterSpacing: "-0.03em", lineHeight: 1, color: "#f5f5f7" }}>SW3</div>
-              <div style={{ fontSize: 7.5, color: "#949494", letterSpacing: "0.14em", fontWeight: 500, textTransform: "uppercase" }}>Innovations</div>
-            </div>
-          </a>
-          <div className="nav-desktop" style={{ display: "flex", gap: 28, alignItems: "center" }}>
-            {t.nav.map(function(n) {
-              return (
-                <a key={n.h} href={n.h} style={{ color: "#949494", textDecoration: "none", fontSize: 15, fontWeight: 400, transition: "color 0.2s" }}
-                  onMouseEnter={function(e) { e.target.style.color = "#f5f5f7"; }}
-                  onMouseLeave={function(e) { e.target.style.color = "#949494"; }}
-                >{n.l}</a>
-              );
-            })}
-            <Link to={t.langSwitch.href} style={langLinkStyle}>{t.langSwitch.label}</Link>
-            <a href={whatsappUrl(t.whatsappText)} target="_blank" rel="noopener noreferrer" style={whatsappBtnStyle}>WhatsApp</a>
-          </div>
-          <button className="nav-hamburger" aria-label="Menu" onClick={function() { setShowMenu(!showMenu); }} style={{ display: "none", background: "none", border: "none", cursor: "pointer", padding: 8, zIndex: 1002 }}>
-            <div style={{ width: 20, height: 2, background: "#fff", marginBottom: 5, transition: "all 0.3s", transform: showMenu ? "rotate(45deg) translate(2.5px, 2.5px)" : "none" }} />
-            <div style={{ width: 20, height: 2, background: "#fff", marginBottom: 5, transition: "all 0.3s", opacity: showMenu ? 0 : 1 }} />
-            <div style={{ width: 20, height: 2, background: "#fff", transition: "all 0.3s", transform: showMenu ? "rotate(-45deg) translate(2.5px, -2.5px)" : "none" }} />
+    <header className="top">
+      <div className="wrap">
+        <a href="#topo" className="brand" aria-label={t.ui.inicio}><NomeSw3 /></a>
+        <nav className={aberto ? "nav open" : "nav"} id="menu" aria-label={t.ui.menu}>
+          {t.nav.map(function(n) {
+            return <a key={n.h} href={n.h} onClick={function() { setAberto(false); }}>{n.l}</a>;
+          })}
+        </nav>
+        <div className="actions">
+          <button type="button" className="icon-btn tema" aria-label={t.ui.tema} title={t.ui.tema} onClick={trocarTema}>
+            <svg className="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+            <svg className="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <Link to={t.langSwitch.href} className="lang" aria-label={t.langSwitch.aria}>{t.langSwitch.label}</Link>
+          <a href={whatsappUrl(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t.ui.falar}</a>
+          <button type="button" className="icon-btn menu-btn" aria-expanded={aberto} aria-controls="menu" aria-label={t.ui.abrirMenu} onClick={function() { setAberto(!aberto); }}>
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 6h12M3 12h12" /></svg>
           </button>
         </div>
-      </nav>
-
-      {showMenu && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 999, background: "#0c0c0c", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 28, fontFamily: "'DM Sans', sans-serif" }}>
-          {t.nav.map(function(n) {
-            return <a key={n.h} href={n.h} onClick={function() { setShowMenu(false); }} style={{ color: "#b4b4b8", textDecoration: "none", fontSize: 22, fontWeight: 400 }}>{n.l}</a>;
-          })}
-          <Link to={t.langSwitch.href} onClick={function() { setShowMenu(false); }} style={langLinkStyle}>{t.langSwitch.label}</Link>
-          <a href={whatsappUrl(t.whatsappText)} target="_blank" rel="noopener noreferrer" style={Object.assign({}, whatsappBtnStyle, { padding: "12px 32px" })}>WhatsApp</a>
-        </div>
-      )}
-    </>
+      </div>
+    </header>
   );
 }
